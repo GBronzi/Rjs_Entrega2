@@ -1,12 +1,9 @@
 import { collection, getDocs, doc, getDoc, addDoc } from "firebase/firestore";
 import { db } from "./config";
 
-// Nombre de la colección en Firestore
 const COLLECTION_NAME = "productos";
 
-/**
- * Obtener todos los productos de Firestore
- */
+/* Obtener todos los productos de Firestore */
 export const getProducts = async () => {
   try {
     const querySnapshot = await getDocs(collection(db, COLLECTION_NAME));
@@ -26,9 +23,7 @@ export const getProducts = async () => {
   }
 };
 
-/**
- * Obtener un producto por ID
- */
+/* Obtener un producto por ID */
 export const getProductById = async (id) => {
   try {
     const docRef = doc(db, COLLECTION_NAME, id);
@@ -49,9 +44,7 @@ export const getProductById = async (id) => {
   }
 };
 
-/**
- * Agregar un producto a Firestore (útil para migración inicial)
- */
+/* Agregar un producto a Firestore */
 export const addProduct = async (product) => {
   try {
     const docRef = await addDoc(collection(db, COLLECTION_NAME), product);
