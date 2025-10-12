@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import productosArtesanales from "../productos";
+import { getProducts } from "../firebase/productService";
 import ItemList from "./ItemList";
+import Loader from "./Loader";
 import "./Styles.css";
 
 function ItemListContainer() {
@@ -10,20 +11,18 @@ function ItemListContainer() {
   const [selectCategory, setSelectCategory] = useState("");
 
   useEffect(() => {
-    fetch("/productos.json")
-      .then((resp) => {
-        if (!resp.ok) throw new Error("Error Fetch");
-        return resp.json();
-      })
-      .then((data) => {
-        setItems(data);
+    const fetchProducts = async () => {
+      try {
+        const products = await getProducts();
+        setItems(products);
         setLoading(false);
-      })
-      .catch((error) => {
-        console.error("Error:", error);
-        setItems(productosArtesanales);
+      } catch (error) {
+        console.error("Error obteniendo productos:", error);
         setLoading(false);
-      });
+      }
+    };
+
+    fetchProducts();
   }, []);
 
   const filteredItems = selectCategory ? 
@@ -34,10 +33,10 @@ function ItemListContainer() {
     setSelectCategory(category);
   };
 
-  if (loading) return <p>Cargando productos...</p>;
+  if (loading) return <Loader message="Cargando productos..." />;
 
   return (
-    <ItemList 
+    <ItemList
       items={filteredItems}
       selectedCategory={selectCategory}
       onCategoryChange={handleCategoryChange}

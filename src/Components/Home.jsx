@@ -1,9 +1,10 @@
+import "./Styles.css";
 
 function Home() {
   return (
-    <div>
+    <div className="home-container">
       <h1>Bienvenido a Isavelita</h1>
-      <p>Tu tienda online de productos artesanales</p>
+      <p>Tu tienda online de productos decorativos y artesanales</p>
     </div>
   )
 }

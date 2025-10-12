@@ -1,8 +1,10 @@
+import "./Styles.css";
 
 function Error() {
   return (
-    <div>
-        <h2>Pagina no encontrada</h2>
+    <div className="error-message">
+      <h2>Página no encontrada</h2>
+      <p>Lo sentimos, la página que buscas no existe.</p>
     </div>
   )
 }
